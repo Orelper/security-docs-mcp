@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffffff, #141414);
+  --field: light-dark(#f1f1ee, #212120);
+  --ink: light-dark(#1f1f1f, #f2f2ef);
+  --muted: light-dark(#5a5a55, #b3b3ae);
+  --accent: #ffc20e;
+  --accent-ink: #1f1f1f;
+
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-display: clamp(2.6rem, 0.6rem + 8vw, 8.5rem);
+
+  --margin: clamp(1.25rem, 4vw, 4rem);
+  --gap: clamp(1.5rem, 4vw, 4rem);
+  --section: clamp(6rem, 12vw, 11rem);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--step-body) / 1.5 "Schibsted Grotesk Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  padding: var(--margin);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-display);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: var(--step-head);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: var(--step-lead);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.action {
+  flex: none;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
+  transition: transform 120ms ease-out;
+}
+
+.action:hover {
+  transform: translateY(-2px);
+}
+
+.action:active {
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

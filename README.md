@@ -4,7 +4,7 @@ Ask a security question, get the passages of the [OWASP Cheat Sheets](https://ch
 
 ![Typing a topic into the page's headline and reading the passages it finds](docs/images/demo.gif)
 
-I built it to learn retrieval properly: no framework, every step in plain TypeScript, and a set of test questions that shows how often it is right. It needs no API key. This is an unofficial project, not affiliated with OWASP.
+There is no retrieval framework here: every step is plain TypeScript, and a set of test questions shows how often the search is right. It needs no API key. This is an unofficial project, not affiliated with OWASP.
 
 ## Run it
 
@@ -63,7 +63,7 @@ web           the page (React)
 evals         the questions, the scoring and the recorded results
 ```
 
-The reasoning behind the design is in [docs/design.md](docs/design.md).
+The design was written first, in [docs/design.md](docs/design.md), and the code was written with Claude Code.
 
 ## How often it is right
 
@@ -75,11 +75,11 @@ Each question is paired with the sections that answer it. A hit means one of the
 | By exact words (BM25) | 22 | 11 |
 | Both, combined by rank | 22 | 11 |
 
-I expected the combined search to win, and planned for it. It did not: guide text rarely shares words with the way people ask, so the word search pushed good results down. Removing common words and weighting headings did not change that. Search by meaning is simpler and did better overall, so it is what runs.
+The design expected the combined search to win. It did not: guide text rarely shares words with the way people ask, so the word search pushed good results down. Removing common words and weighting headings did not change that. Search by meaning is simpler and did better overall, so it is what runs.
 
-The held-out column is the one to trust. I wrote those questions before tuning and ran them once, at the end. With 15 questions the three are too close to separate, so the honest summary is: about two in three on questions it was not tuned on.
+The held-out column is the one to trust. Those questions were written before tuning and first run at the end. With 15 questions the three are too close to separate, so the honest summary is: about two in three on questions it was not tuned on.
 
-I also tried a second model that re-orders the results. It gained one question and needed more than 1 GB of memory, so I left it out.
+A second model that re-orders the results was tried too. It gained one question and needed more than 1 GB of memory, so it was left out.
 
 ```bash
 npm run eval         # print the comparison and the misses

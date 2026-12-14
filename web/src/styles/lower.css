@@ -1,0 +1,128 @@
+/* How often it is right */
+.accuracy {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--gap);
+  margin-inline: calc(var(--margin) * -1);
+  padding: clamp(3rem, 7vw, 6rem) var(--margin);
+  background: var(--field);
+}
+
+.accuracy-claim p {
+  max-width: 36em;
+}
+
+.accuracy h2 {
+  margin-bottom: 1.5rem;
+}
+
+dl {
+  max-width: 36em;
+  margin-top: 2.5rem;
+}
+
+dl > div + div {
+  margin-top: 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  flex: 1;
+  height: 1.25rem;
+  background: var(--ground);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.misses ul {
+  margin: 1.25rem -0.75rem 0;
+}
+
+.misses button {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  text-align: start;
+  line-height: 1.35;
+}
+
+/* For agents */
+.connect p {
+  max-width: 36em;
+}
+
+.connect pre {
+  margin-block: 1.5rem;
+}
+
+.connect code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem var(--gap);
+  margin-top: var(--section);
+  padding: clamp(3rem, 7vw, 6rem) var(--margin);
+  background: #1f1f1f;
+  color: #f2f2ef;
+}
+
+.built-by {
+  font-size: var(--step-head);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.built-by a {
+  font-weight: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.08em;
+}
+
+footer p:last-child {
+  max-width: 30em;
+}
+
+/* The lower sections rise a little as they scroll in, where the browser can tie that to scrolling. Nothing is
+   ever hidden, and the bars stay still: half-drawn, they would show a wrong number. */
+@supports (animation-timeline: view()) {
+  .accuracy-claim > *,
+  .misses > *,
+  .connect > *,
+  footer > * {
+    animation: rise linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(32px);
+  }
+}
+
+@media (max-width: 50rem) {
+  .accuracy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

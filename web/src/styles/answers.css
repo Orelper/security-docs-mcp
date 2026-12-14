@@ -1,0 +1,126 @@
+/* Answers: the source on the left, its words on the right */
+.accuracy,
+.connect {
+  margin-top: var(--section);
+}
+
+.answers {
+  margin-top: clamp(4rem, 7vw, 7rem);
+}
+
+.answers ol {
+  transition: opacity 150ms;
+}
+
+.answers[aria-busy="true"] ol {
+  opacity: 0.35;
+}
+
+.passage,
+.connect {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--gap);
+  row-gap: 1.25rem;
+}
+
+.passage {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  animation: arrive 360ms ease-out backwards;
+}
+
+.passage:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.passage:nth-child(n + 3) {
+  animation-delay: 120ms;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.passage-source p {
+  margin: 0.5rem 0;
+}
+
+.passage-text {
+  min-width: 0;
+  max-width: 42rem;
+  overflow-wrap: anywhere;
+}
+
+.passage-text > * + *,
+.accuracy-claim p + p {
+  margin-top: 1rem;
+}
+
+.passage-text ul {
+  padding-inline-start: 1.2rem;
+  list-style: disc;
+}
+
+.passage-text ol {
+  padding-inline-start: 1.4rem;
+  list-style: decimal;
+}
+
+.passage-text li + li {
+  margin-top: 0.4rem;
+}
+
+.passage-text a {
+  font-weight: inherit;
+  text-decoration-thickness: 1px;
+}
+
+.passage-text :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.passage-text table {
+  display: block;
+  overflow-x: auto;
+}
+
+.passage-text :is(th, td) {
+  padding: 0.4rem 1.25rem 0.4rem 0;
+  text-align: start;
+  vertical-align: top;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  background: var(--field);
+}
+
+code {
+  font: 0.875em / 1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.problem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--field);
+  font-size: var(--step-lead);
+}
+
+@media (max-width: 50rem) {
+  .passage,
+  .connect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
