@@ -4,6 +4,8 @@ import type { Passage, SearchMode } from "../types.js";
 import { fuseRanks } from "./fuse.js";
 
 export const DEFAULT_LIMIT = 5;
+/** Chosen by the evals: it finds a right section in the top five more often than the other two. */
+export const DEFAULT_MODE: SearchMode = "vector";
 const CANDIDATES = 20;
 
 export interface SearchOptions {
@@ -21,7 +23,7 @@ export function createSearch(store: IndexStore, embedder: Embedder): Search {
     return store.vectorSearch(vector!, CANDIDATES);
   };
 
-  return async (query, { limit = DEFAULT_LIMIT, mode = "combined" } = {}) => {
+  return async (query, { limit = DEFAULT_LIMIT, mode = DEFAULT_MODE } = {}) => {
     const lists = [
       ...(mode === "vector" ? [] : [byWord(query)]),
       ...(mode === "keyword" ? [] : [await byMeaning(query)]),

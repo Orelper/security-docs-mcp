@@ -8,7 +8,7 @@ const Env = z.object({
   HOST: z.string().default("127.0.0.1"),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   DATA_DIR: z.string().default("data"),
-  EMBEDDING_MODEL: z.enum(MODEL_NAMES).default("all-MiniLM-L6-v2"),
+  EMBEDDING_MODEL: z.enum(MODEL_NAMES).default("bge-small-en-v1.5"),
   ALLOWED_HOSTS: list.default(["localhost", "127.0.0.1"]),
   CLIENT_IP_HEADER: z.string().optional(),
 });

@@ -39,6 +39,8 @@
   "scripts": {
     "build:index": "tsx src/bin/build-index.ts",
     "test": "vitest run",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "eval": "tsx evals/run.ts",
+    "eval:check": "tsx evals/run.ts --check"
   }
 }
