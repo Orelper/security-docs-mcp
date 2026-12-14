@@ -17,8 +17,7 @@ export function App() {
   return (
     <>
       <main>
-        {/* A new key refills the box when the topic changes from outside: an example, a link, the back button. */}
-        <Ask key={topic} topic={topic} examples={EXAMPLES.filter((example) => example !== topic)} onAsk={search} />
+        <Ask topic={topic} examples={EXAMPLES.filter((example) => example !== topic)} onAsk={search} />
         <Answers state={state} onRetry={() => search(topic)} />
         <Accuracy onAsk={askFromBelow} />
         <ConnectAgent />

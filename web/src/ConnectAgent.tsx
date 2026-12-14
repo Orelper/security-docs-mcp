@@ -22,7 +22,7 @@ export function ConnectAgent() {
         <pre>
           <code>{command}</code>
         </pre>
-        <button type="button" className="action" onClick={() => void copy()}>
+        <button type="button" className="action" aria-live="polite" onClick={() => void copy()}>
           {copied ? "Copied" : "Copy the command"}
         </button>
       </div>

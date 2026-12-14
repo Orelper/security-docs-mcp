@@ -12,6 +12,14 @@ const LONG = 26;
 /** The page's headline, with the question box standing where its last word would be. */
 export function Ask({ topic, examples, onAsk }: Props) {
   const [draft, setDraft] = useState(topic);
+  const [shownTopic, setShownTopic] = useState(topic);
+
+  // The topic can change from outside: an example, a shared link, the back button. Refill the box then, and
+  // only then, without remounting it, so someone searching by keyboard keeps their place.
+  if (shownTopic !== topic) {
+    setShownTopic(topic);
+    setDraft(topic);
+  }
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

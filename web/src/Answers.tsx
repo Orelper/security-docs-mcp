@@ -15,7 +15,7 @@ export function Answers({ state, onRetry }: { state: SearchState; onRetry: () =>
             </button>
           </div>
         )}
-        {state.status === "loading" && <p className="visually-hidden">Looking it up</p>}
+        {state.status === "loading" && <p className="visually-hidden">Looking it up…</p>}
       </div>
       {state.status !== "error" && (
         <ol key={state.results[0]?.url}>
