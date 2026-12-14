@@ -1,0 +1,233 @@
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffffff, #161616);
+  --field: light-dark(#f4f4f1, #222221);
+  --ink: light-dark(#1f1f1f, #f2f2ef);
+  --muted: light-dark(#5c5c57, #b3b3ae);
+  --accent: #ffc20e;
+  --accent-ink: #1f1f1f;
+  --danger: light-dark(#a3211a, #ff9c92);
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --sans: system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+}
+
+#root {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 5rem) 1.25rem 3rem;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.25rem, 8vw, 3.75rem);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: var(--field);
+}
+
+/* Ask */
+header > p {
+  margin: 0 0 2rem;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.ask {
+  display: flex;
+  border: 2px solid var(--ink);
+}
+
+.ask:focus-within {
+  outline: 3px solid var(--accent);
+}
+
+.ask input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: 1.125rem/1.4 var(--serif);
+}
+
+.ask button {
+  padding-inline: 1.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Results */
+main {
+  min-height: 12rem;
+  padding-block: 1.5rem 3rem;
+}
+
+ul.examples,
+ol.passages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples li + li {
+  margin-top: 0.5rem;
+}
+
+.examples button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  text-align: start;
+}
+
+.examples button:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.status {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.passage {
+  padding-block: 1.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.passage-from {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.passage h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.625rem;
+}
+
+.passage-text {
+  overflow-wrap: anywhere;
+}
+
+.passage-text > :first-child {
+  margin-top: 0;
+}
+
+.passage-text ul {
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.passage-text :is(h1, h2, h3, h4, h5, h6) {
+  font: 600 1rem/1.5 var(--sans);
+}
+
+.passage-text :is(pre, table) {
+  display: block;
+  overflow-x: auto;
+}
+
+.passage-text th,
+.passage-text td {
+  padding: 0.35rem 0.75rem 0.35rem 0;
+  text-align: start;
+  vertical-align: top;
+}
+
+pre,
+.command {
+  padding: 0.9rem 1rem;
+  background: var(--field);
+}
+
+code {
+  font: 0.875em/1.6 var(--mono);
+}
+
+.source {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+/* Connect */
+.connect h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.625rem;
+}
+
+.connect p {
+  margin: 0 0 1rem;
+}
+
+.command {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.command code {
+  overflow-wrap: anywhere;
+}
+
+.command button {
+  flex: none;
+  padding: 0.2rem 0.75rem;
+  background: var(--ink);
+  color: var(--ground);
+}
+
+footer {
+  margin-top: 3rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}

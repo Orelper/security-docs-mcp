@@ -27,10 +27,15 @@ describe("GET /api/search", () => {
     expect(await response.json()).toMatchObject({ results: [{ sectionId: "signatures" }] });
   });
 
-  it.each(["", "?query=a", "?query=password&limit=99", `?query=${"x".repeat(301)}`])("rejects %s with a reason", async (qs) => {
+  it.each([
+    ["", "A question is required."],
+    ["?query=a", "Write at least 3 characters."],
+    [`?query=${"x".repeat(301)}`, "Keep the question under 300 characters."],
+    ["?query=password&limit=99", "At most 10 passages."],
+  ])("explains what is wrong with %s", async (qs, error) => {
     const response = await get(`/api/search${qs}`);
     expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: expect.any(String) });
+    expect(await response.json()).toEqual({ error });
   });
 
   it("limits how often one address can ask", async () => {

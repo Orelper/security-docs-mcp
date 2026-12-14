@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Actions are pinned to commits: a tag can be moved to different code, a commit cannot.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The index depends only on these files, so it is rebuilt only when one of them changes.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: index
+        with:
+          path: data
+          key: index-${{ hashFiles('src/ingest/**', 'src/embed/**', 'src/store/**', 'src/bin/build-index.ts', 'src/config.ts', 'package-lock.json') }}
+      - if: steps.index.outputs.cache-hit != 'true'
+        run: npm run build && npm run build:index
+      - name: Score the search
+        shell: bash # turns on pipefail, so a failed check is not hidden by tee
+        run: npm run -s eval:check | tee -a "$GITHUB_STEP_SUMMARY"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t security-docs-mcp .
+      - name: Ask the container a question
+        run: |
+          docker run -d --name app -p 3000:3000 --memory 512m security-docs-mcp
+          for _ in $(seq 30); do curl -fs localhost:3000/health && break; sleep 1; done
+          curl -fs "localhost:3000/api/search?query=verify+a+webhook+signature" | grep -q signature-verification

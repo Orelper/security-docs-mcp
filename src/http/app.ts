@@ -4,7 +4,6 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { secureHeaders } from "hono/secure-headers";
-import { z } from "zod";
 import { createMcpServer, type Deps } from "../mcp/server.js";
 import { searchInput } from "../search/query.js";
 import { createRateLimit } from "./rate-limit.js";
@@ -31,7 +30,7 @@ export function createApp({ store, search, allowedHosts, clientAddress, requests
 
   routes.get("/api/search", async (c) => {
     const input = searchInput.safeParse(c.req.query());
-    if (!input.success) return c.json({ error: z.prettifyError(input.error) }, 400);
+    if (!input.success) return c.json({ error: input.error.issues.map((issue) => issue.message).join(" ") }, 400);
     return c.json({ results: await search(input.data.query, { limit: input.data.limit }) });
   });
 
