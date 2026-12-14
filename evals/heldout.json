@@ -1,0 +1,42 @@
+[
+  {
+    "question": "A download link takes the file name from the user. Could they read files outside the folder?",
+    "expected": ["Path_Traversal_Prevention#introduction", "Path_Traversal_Prevention#avoid-user-input-in-file-paths", "Path_Traversal_Prevention#validate-the-resolved-path", "Laravel#path-traversal", "Laravel#do-not-rely-on-user-input-to-dictate-filenames-or-path", "Symfony#directory-traversal"]
+  },
+  {
+    "question": "How do I stop another site from showing my page inside an invisible frame?",
+    "expected": ["Clickjacking_Defense#introduction", "Clickjacking_Defense#defending-with-content-security-policy-csp-frame-ancestors-directive", "Clickjacking_Defense#content-security-policy-frame-ancestors-examples", "Clickjacking_Defense#defending-with-x-frame-options-response-headers", "Content_Security_Policy#defense-against-framing-attacks", "Content_Security_Policy#preventing-framing-attacks-clickjacking-cross-site-leaks", "HTTP_Headers#x-frame-options"]
+  },
+  {
+    "question": "Can I allow every website to call my API if requests carry cookies?",
+    "expected": ["CORS_Security#allowing-origins", "CORS_Security#credentials", "HTTP_Headers#access-control-allow-credentials", "HTTP_Headers#recommendation_11"]
+  },
+  {
+    "question": "Is it safe to put a private key in an environment variable of a React app?",
+    "expected": ["React_Security#do-not-expose-secrets-through-environment-variables", "Nextjs_Security#control-data-crossing-into-the-browser", "Nextjs_Security#treat-nextjs-configuration-as-security-code"]
+  },
+  {
+    "question": "Links that open in a new tab can change my original page. How?",
+    "expected": ["HTML5_Security#tabnabbing"]
+  },
+  {
+    "question": "Should visitors see the technical details when my server crashes?",
+    "expected": ["Error_Handling#introduction", "Error_Handling#context", "Error_Handling#objective", "REST_Security#error-handling", "Nodejs_Security#handle-uncaughtexception"]
+  },
+  {
+    "question": "Which check belongs on the first request of a live socket connection so other sites cannot use it?",
+    "expected": ["WebSocket_Security#origin-header-validation"]
+  },
+  {
+    "question": "Somebody is trying thousands of passwords on our sign-in form",
+    "expected": ["Authentication#protect-against-automated-attacks", "Authentication#login-throttling", "Authentication#account-lockout", "Credential_Stuffing_Prevention#introduction", "Credential_Stuffing_Prevention#multi-factor-authentication", "Nodejs_Security#take-precautions-against-brute-forcing", "Bot_Management_and_Anti-Automation#login-oat-008"]
+  },
+  {
+    "question": "The AI suggested a library that does not exist, and then someone published one under that name",
+    "expected": ["NPM_Security#10-understanding-typosquatting-and-slopsquatting-attacks", "NPM_Security#slopsquatting-attacks", "Secure_Coding_with_AI#section-1-hallucinated-dependencies"]
+  },
+  {
+    "question": "How can the database itself make sure one customer never sees the rows of another?",
+    "expected": ["Multi_Tenant_Security#2-database-isolation-strategies", "Multi_Tenant_Security#do-not-use-an-rls-bypassing-role-for-tenant-scoped-request-paths", "Multi_Tenant_Security#verify-tenant-isolation"]
+  }
+]
