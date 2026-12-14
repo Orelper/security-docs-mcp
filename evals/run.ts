@@ -7,7 +7,9 @@ import type { Passage, SearchMode } from "../src/types.js";
 import { rankOfFirst, summarise } from "./score.js";
 
 const MODES: SearchMode[] = ["keyword", "vector", "combined"];
-const Questions = z.array(z.object({ question: z.string(), expected: z.array(z.string()).min(1) }));
+const Questions = z.array(
+  z.object({ style: z.enum(["plain", "terms"]), question: z.string(), expected: z.array(z.string()).min(1) }),
+);
 
 const readJson = (name: string) => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8")) as unknown;
 const shortId = (p: Pick<Passage, "guideId" | "sectionId">) => `${p.guideId.replace("_Cheat_Sheet", "")}#${p.sectionId}`;

@@ -1,42 +1,77 @@
 [
   {
+    "style": "plain",
     "question": "A download link takes the file name from the user. Could they read files outside the folder?",
     "expected": ["Path_Traversal_Prevention#introduction", "Path_Traversal_Prevention#avoid-user-input-in-file-paths", "Path_Traversal_Prevention#validate-the-resolved-path", "Laravel#path-traversal", "Laravel#do-not-rely-on-user-input-to-dictate-filenames-or-path", "Symfony#directory-traversal"]
   },
   {
+    "style": "plain",
     "question": "How do I stop another site from showing my page inside an invisible frame?",
     "expected": ["Clickjacking_Defense#introduction", "Clickjacking_Defense#defending-with-content-security-policy-csp-frame-ancestors-directive", "Clickjacking_Defense#content-security-policy-frame-ancestors-examples", "Clickjacking_Defense#defending-with-x-frame-options-response-headers", "Content_Security_Policy#defense-against-framing-attacks", "Content_Security_Policy#preventing-framing-attacks-clickjacking-cross-site-leaks", "HTTP_Headers#x-frame-options"]
   },
   {
+    "style": "plain",
     "question": "Can I allow every website to call my API if requests carry cookies?",
     "expected": ["CORS_Security#allowing-origins", "CORS_Security#credentials", "HTTP_Headers#access-control-allow-credentials", "HTTP_Headers#recommendation_11"]
   },
   {
+    "style": "plain",
     "question": "Is it safe to put a private key in an environment variable of a React app?",
     "expected": ["React_Security#do-not-expose-secrets-through-environment-variables", "Nextjs_Security#control-data-crossing-into-the-browser", "Nextjs_Security#treat-nextjs-configuration-as-security-code"]
   },
   {
+    "style": "plain",
     "question": "Links that open in a new tab can change my original page. How?",
     "expected": ["HTML5_Security#tabnabbing"]
   },
   {
+    "style": "plain",
     "question": "Should visitors see the technical details when my server crashes?",
     "expected": ["Error_Handling#introduction", "Error_Handling#context", "Error_Handling#objective", "REST_Security#error-handling", "Nodejs_Security#handle-uncaughtexception"]
   },
   {
+    "style": "plain",
     "question": "Which check belongs on the first request of a live socket connection so other sites cannot use it?",
     "expected": ["WebSocket_Security#origin-header-validation"]
   },
   {
+    "style": "plain",
     "question": "Somebody is trying thousands of passwords on our sign-in form",
     "expected": ["Authentication#protect-against-automated-attacks", "Authentication#login-throttling", "Authentication#account-lockout", "Credential_Stuffing_Prevention#introduction", "Credential_Stuffing_Prevention#multi-factor-authentication", "Nodejs_Security#take-precautions-against-brute-forcing", "Bot_Management_and_Anti-Automation#login-oat-008"]
   },
   {
+    "style": "plain",
     "question": "The AI suggested a library that does not exist, and then someone published one under that name",
     "expected": ["NPM_Security#10-understanding-typosquatting-and-slopsquatting-attacks", "NPM_Security#slopsquatting-attacks", "Secure_Coding_with_AI#section-1-hallucinated-dependencies"]
   },
   {
+    "style": "plain",
     "question": "How can the database itself make sure one customer never sees the rows of another?",
     "expected": ["Multi_Tenant_Security#2-database-isolation-strategies", "Multi_Tenant_Security#do-not-use-an-rls-bypassing-role-for-tenant-scoped-request-paths", "Multi_Tenant_Security#verify-tenant-isolation"]
+  },
+  {
+    "style": "terms",
+    "question": "SameSite=Lax",
+    "expected": ["Session_Management#samesite-attribute", "Cross-Site_Request_Forgery_Prevention#samesite-cookie-attribute", "Cross-Site_Request_Forgery_Prevention#limitations-of-samesite", "Cross-Site_Request_Forgery_Prevention#when-samesite-may-be-sufficient-on-its-own"]
+  },
+  {
+    "style": "terms",
+    "question": "pull_request_target",
+    "expected": ["GitHub_Actions_Security#avoid-using-the-pull_request_target-trigger"]
+  },
+  {
+    "style": "terms",
+    "question": "PKCE code_verifier",
+    "expected": ["OAuth2#pkce-proof-key-for-code-exchange-mechanism"]
+  },
+  {
+    "style": "terms",
+    "question": "Clear-Site-Data on logout",
+    "expected": ["Session_Management#web-content-caching-and-clear-site-data"]
+  },
+  {
+    "style": "terms",
+    "question": "crypto.timingSafeEqual",
+    "expected": ["Webhook_Security#signature-verification"]
   }
 ]

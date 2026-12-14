@@ -1,82 +1,152 @@
 [
   {
+    "style": "plain",
     "question": "Anyone could call my endpoint and pretend to be the payment provider. How do I know a call is genuine?",
     "expected": ["Webhook_Security#signature-verification", "Webhook_Security#additional-authentication-defense-in-depth", "Third_Party_Payment_Gateway_Integration#2-redirect-to-webhook"]
   },
   {
+    "style": "plain",
     "question": "Someone captured a valid callback and sent it to my server again an hour later. How do I stop that?",
     "expected": ["Webhook_Security#replay-attack-protection"]
   },
   {
+    "style": "plain",
     "question": "Users can open other people's invoices by changing the number in the URL",
     "expected": ["Insecure_Direct_Object_Reference_Prevention#introduction", "Insecure_Direct_Object_Reference_Prevention#examples", "Insecure_Direct_Object_Reference_Prevention#verifying-access-controls", "Insecure_Direct_Object_Reference_Prevention#mitigation", "Authorization#ensure-lookup-ids-are-not-accessible-even-when-guessed-or-cannot-be-tampered-with"]
   },
   {
+    "style": "plain",
     "question": "Which algorithm should I use to save user passwords?",
     "expected": ["Password_Storage#introduction", "Password_Storage#password-hashing-algorithms", "Password_Storage#argon2id"]
   },
   {
+    "style": "plain",
     "question": "Is it OK to keep the login token in localStorage?",
     "expected": ["HTML5_Security#local-storage", "Session_Management#html5-web-storage-api", "Session_Management#the-localstorage-api", "React_Security#store-authentication-tokens-in-httponly-cookies"]
   },
   {
+    "style": "plain",
     "question": "How do I stop scripts on the page from reading my login cookie?",
     "expected": ["Session_Management#httponly-attribute", "React_Security#store-authentication-tokens-in-httponly-cookies", "Nodejs_Security#set-cookie-flags-appropriately"]
   },
   {
+    "style": "plain",
     "question": "Should the session id change when someone signs in?",
     "expected": ["Session_Management#renew-the-session-id-after-any-privilege-level-change"]
   },
   {
+    "style": "plain",
     "question": "My API accepted a token whose header said it had no signature",
     "expected": ["JSON_Web_Token#unsecured-jwts", "REST_Security#jwt", "REST_Assessment#jwt-and-oauth2-assessment"]
   },
   {
+    "style": "plain",
     "question": "My server downloads an image from an address the user types in. What can go wrong?",
     "expected": ["Server_Side_Request_Forgery_Prevention#introduction", "Server_Side_Request_Forgery_Prevention#context", "Server_Side_Request_Forgery_Prevention#overview-of-a-ssrf-common-flow", "Server_Side_Request_Forgery_Prevention#case-2-application-can-send-requests-to-any-external-ip-address-or-domain-name", "Server_Side_Request_Forgery_Prevention#application-layer_1"]
   },
   {
+    "style": "plain",
     "question": "People upload profile pictures. How do I make sure the file really is an image?",
     "expected": ["File_Upload#content-type-validation", "File_Upload#file-signature-validation", "File_Upload#file-content-validation", "File_Upload#extension-validation"]
   },
   {
+    "style": "plain",
     "question": "What should the password reset page say when the email address is not registered?",
     "expected": ["Forgot_Password#introduction", "Forgot_Password#forgot-password-request", "Authentication#password-recovery", "Authentication#authentication-responses"]
   },
   {
+    "style": "plain",
     "question": "What must never end up in my log files?",
     "expected": ["Logging#data-to-exclude"]
   },
   {
+    "style": "plain",
     "question": "One huge nested query can take down my GraphQL API. How do I prevent it?",
     "expected": ["GraphQL#dos-prevention", "GraphQL#query-limiting-depth-amount", "GraphQL#query-cost-analysis"]
   },
   {
+    "style": "plain",
     "question": "Can I install a package without running its install scripts on my machine?",
     "expected": ["NPM_Security#3-minimize-attack-surfaces-by-ignoring-run-scripts", "NPM_Security#using-an-allowlist-for-lifecycle-scripts", "NPM_Security#inspecting-a-project-you-did-not-write"]
   },
   {
+    "style": "plain",
     "question": "Everything in my container runs as the administrator account. How do I change that?",
     "expected": ["Docker_Security#rule-2-set-a-user", "NodeJS_Docker#4-dont-run-containers-as-root"]
   },
   {
+    "style": "plain",
     "question": "Middleware already checks the login. Do I still need a permission check inside each Next.js server action?",
     "expected": ["Nextjs_Security#secure-server-actions-as-endpoints", "Nextjs_Security#do-not-rely-on-proxy-or-middleware-alone", "React_Security#authorize-inside-server-functions"]
   },
   {
+    "style": "plain",
     "question": "A web page my AI assistant reads could contain hidden orders for the model",
     "expected": ["LLM_Prompt_Injection_Prevention#remoteindirect-prompt-injection", "LLM_Prompt_Injection_Prevention#hidden-text-in-documents", "LLM_Prompt_Injection_Prevention#remote-content-sanitization", "MCP_Security#12-prompt-injection-via-tool-return-values", "AI_Agent_Security#2-input-validation-prompt-injection-defense"]
   },
   {
+    "style": "plain",
     "question": "Several customers share one vector database. How do I keep their documents apart?",
     "expected": ["RAG_Security#section-4-access-control-inheritance", "RAG_Security#do_4", "RAG_Security#section-6-chunk-isolation", "RAG_Security#do_7"]
   },
   {
+    "style": "plain",
     "question": "By sending an extra field in the request body, a user made themselves an admin",
     "expected": ["Mass_Assignment#definition", "Mass_Assignment#example", "Mass_Assignment#exploitability", "Mass_Assignment#solutions", "Mass_Assignment#general-solutions", "REST_Assessment#mass-assignment-in-json-apis"]
   },
   {
+    "style": "plain",
     "question": "An API key was committed to our git repository. What now?",
     "expected": ["Secrets_Management#92-remediation"]
+  },
+  {
+    "style": "terms",
+    "question": "__Host- cookie prefix",
+    "expected": ["Session_Management#cookie-name-prefixes", "Cross-Site_Request_Forgery_Prevention#using-cookies-with-host-prefixes-to-identify-origins", "Django_Security#cookies"]
+  },
+  {
+    "style": "terms",
+    "question": "bcrypt 72 byte limit",
+    "expected": ["Password_Storage#input-limits-of-bcrypt"]
+  },
+  {
+    "style": "terms",
+    "question": "Sec-Fetch-Site header",
+    "expected": ["Cross-Site_Request_Forgery_Prevention#fetch-metadata-headers", "Cross-Site_Request_Forgery_Prevention#how-to-treat-fetch-metadata-headers-on-the-server-side", "XS_Leaks#fetch-metadata-sec-fetch-site"]
+  },
+  {
+    "style": "terms",
+    "question": "IMDSv2",
+    "expected": ["Server_Side_Request_Forgery_Prevention#imdsv2-in-aws"]
+  },
+  {
+    "style": "terms",
+    "question": "strict-dynamic in a script-src policy",
+    "expected": ["Content_Security_Policy#strict-dynamic"]
+  },
+  {
+    "style": "terms",
+    "question": "npm ci and the lockfile",
+    "expected": ["NPM_Security#2-enforce-the-lockfile"]
+  },
+  {
+    "style": "terms",
+    "question": "Object.create(null)",
+    "expected": ["Prototype_Pollution_Prevention#if-objects-or-object-literals-are-required", "JavaScript_and_TypeScript_Security#object-and-property-safety-including-prototype-pollution"]
+  },
+  {
+    "style": "terms",
+    "question": "dangerouslySetInnerHTML",
+    "expected": ["React_Security#avoid-unsafe-html-injection-with-dangerouslysetinnerhtml"]
+  },
+  {
+    "style": "terms",
+    "question": "docker run no-new-privileges",
+    "expected": ["Docker_Security#rule-4-prevent-in-container-privilege-escalation"]
+  },
+  {
+    "style": "terms",
+    "question": "jku and kid header parameters",
+    "expected": ["JSON_Web_Token#trusting-key-material-named-in-the-token-header", "JSON_Web_Token#header-fields"]
   }
 ]
