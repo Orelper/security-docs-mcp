@@ -10,6 +10,10 @@ const toPublicUrl = (href: string) => {
   return ["https:", "http:"].includes(url.protocol) ? url.href : "";
 };
 
+/** GitHub's "[!WARNING]" marks are not standard Markdown. Turn them into a bold word. */
+const readable = (markdown: string) =>
+  markdown.replace(/\[!(\w)(\w*)\]\s*/g, (_, first: string, rest: string) => `**${first}${rest.toLowerCase()}:** `);
+
 /** react-markdown never renders raw HTML, so markup inside a guide shows up as text. */
 export function PassageCard({ passage }: { passage: Passage }) {
   const { path, text, url } = passage;
@@ -25,7 +29,7 @@ export function PassageCard({ passage }: { passage: Passage }) {
       </div>
       <div className="passage-text">
         <Markdown remarkPlugins={[remarkGfm]} urlTransform={toPublicUrl} disallowedElements={["img"]}>
-          {text}
+          {readable(text)}
         </Markdown>
       </div>
     </li>
