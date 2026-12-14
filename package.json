@@ -1,0 +1,39 @@
+{
+  "name": "security-docs-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server that searches the OWASP Cheat Sheet Series and returns cited passages. Unofficial.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.12",
+    "@huggingface/transformers": "^4.3.2",
+    "@modelcontextprotocol/hono": "^2.0.2",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "better-sqlite3": "^13.2.0",
+    "hono": "^4.13.27",
+    "sqlite-vec": "^0.1.9",
+    "tar": "^8.1.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}
