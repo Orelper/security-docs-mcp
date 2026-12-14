@@ -2,6 +2,8 @@ FROM node:22-slim AS build
 WORKDIR /app
 # The model runs on the CPU, so skip the large GPU libraries.
 ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
+# better-sqlite3 is compiled from source when no ready-made build matches this Node version.
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ ca-certificates
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .

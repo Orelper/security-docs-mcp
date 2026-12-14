@@ -12,13 +12,18 @@ export function ConnectAgent() {
   };
 
   return (
-    <section className="connect">
-      <h2>Let an agent ask</h2>
-      <p>This page and the MCP server use the same search. To connect Claude Code, run:</p>
-      <div className="command">
-        <code>{command}</code>
-        <button type="button" onClick={() => void copy()}>
-          {copied ? "Copied" : "Copy"}
+    <section className="connect" aria-labelledby="connect-title">
+      <h2 id="connect-title">Let your agent look it up</h2>
+      <div>
+        <p>
+          This page is one way in. The other is an MCP server with three tools: search the guidance, read a whole
+          section, and list the guides. Run this once and Claude Code can check OWASP while it works on your code.
+        </p>
+        <pre>
+          <code>{command}</code>
+        </pre>
+        <button type="button" className="action" onClick={() => void copy()}>
+          {copied ? "Copied" : "Copy the command"}
         </button>
       </div>
     </section>

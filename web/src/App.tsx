@@ -1,97 +1,38 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { Accuracy } from "./Accuracy";
+import { Answers } from "./Answers";
+import { Ask } from "./Ask";
 import { ConnectAgent } from "./ConnectAgent";
-import { PassageCard } from "./PassageCard";
-import { useSearch, type SearchState } from "./useSearch";
+import { useSearch } from "./useSearch";
 
-const EXAMPLES = [
-  "How do I verify that a webhook is genuine?",
-  "Is it OK to keep a login token in localStorage?",
-  "Which algorithm should I use for passwords?",
-];
+const EXAMPLES = ["webhook signatures", "login tokens in localStorage", "storing passwords", "prompt injection"];
 
 export function App() {
-  const { state, search } = useSearch();
-  const [question, setQuestion] = useState("");
+  const { topic, state, search } = useSearch(EXAMPLES[0]!);
 
-  // Follows the address bar too: a shared link or the back button fills the box.
-  useEffect(() => setQuestion("question" in state ? state.question : ""), [state]);
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    search(question.trim());
+  const askFromBelow = (question: string) => {
+    search(question);
+    scrollTo({ top: 0 });
   };
 
   return (
     <>
-      <header>
-        <h1>What does OWASP say?</h1>
-        <p>Ask a security question. You get passages from the OWASP Cheat Sheets, each with its source.</p>
-        <form role="search" onSubmit={submit}>
-          <label htmlFor="question">Your question</label>
-          <div className="ask">
-            <input
-              id="question"
-              type="search"
-              value={question}
-              onChange={(event) => setQuestion(event.target.value)}
-              minLength={3}
-              maxLength={300}
-              required
-              autoComplete="off"
-            />
-            <button type="submit">Search</button>
-          </div>
-        </form>
-      </header>
-
-      <main aria-live="polite" aria-busy={state.status === "loading"}>
-        <Results state={state} onExample={search} />
+      <main>
+        {/* A new key refills the box when the topic changes from outside: an example, a link, the back button. */}
+        <Ask key={topic} topic={topic} examples={EXAMPLES.filter((example) => example !== topic)} onAsk={search} />
+        <Answers state={state} onRetry={() => search(topic)} />
+        <Accuracy onAsk={askFromBelow} />
+        <ConnectAgent />
       </main>
-
-      <ConnectAgent />
       <footer>
+        <p className="built-by">
+          Built by <a href="https://orelperez.com">Orel Perez</a>
+        </p>
         <p>
-          Not an OWASP project. The text comes from the{" "}
-          <a href="https://cheatsheetseries.owasp.org/">OWASP Cheat Sheet Series</a>, used under{" "}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and split into passages.
+          Not an OWASP project. The passages come from the{" "}
+          <a href="https://cheatsheetseries.owasp.org/">OWASP Cheat Sheet Series</a> and are shared under{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
         </p>
       </footer>
     </>
   );
-}
-
-function Results({ state, onExample }: { state: SearchState; onExample: (question: string) => void }) {
-  switch (state.status) {
-    case "idle":
-      return (
-        <ul className="examples" aria-label="Example questions">
-          {EXAMPLES.map((example) => (
-            <li key={example}>
-              <button type="button" onClick={() => onExample(example)}>
-                {example}
-              </button>
-            </li>
-          ))}
-        </ul>
-      );
-    case "loading":
-      return <p className="status">Searching…</p>;
-    case "error":
-      return (
-        <p className="status error" role="alert">
-          {state.message}
-        </p>
-      );
-    case "done":
-      return (
-        <>
-          <p className="status">The closest passages, best first. They may not answer the question fully.</p>
-          <ol className="passages">
-            {state.results.map((passage) => (
-              <PassageCard key={passage.url} passage={passage} />
-            ))}
-          </ol>
-        </>
-      );
-  }
 }

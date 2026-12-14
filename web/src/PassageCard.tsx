@@ -12,22 +12,22 @@ const toPublicUrl = (href: string) => {
 
 /** react-markdown never renders raw HTML, so markup inside a guide shows up as text. */
 export function PassageCard({ passage }: { passage: Passage }) {
-  const { guideTitle, path, text, url } = passage;
-  const section = path.at(-1) ?? "Overview";
-  const parents = [guideTitle, ...path.slice(0, -1)];
+  const { path, text, url } = passage;
+  const guide = passage.guideTitle.replace(/ Cheat ?Sheet$/, "");
+  const section = path.at(-1) ?? guide;
 
   return (
     <li className="passage">
-      <p className="passage-from">{parents.join(" › ")}</p>
-      <h2>{section}</h2>
+      <div className="passage-source">
+        <h3>{section}</h3>
+        <p>{path.length > 0 ? `From the ${guide} guide` : "From the start of the guide"}</p>
+        <a href={url}>Open it at OWASP</a>
+      </div>
       <div className="passage-text">
         <Markdown remarkPlugins={[remarkGfm]} urlTransform={toPublicUrl} disallowedElements={["img"]}>
           {text}
         </Markdown>
       </div>
-      <a className="source" href={url}>
-        Read the full section on OWASP
-      </a>
     </li>
   );
 }
