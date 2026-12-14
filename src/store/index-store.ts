@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import Database from "better-sqlite3";
 import * as sqliteVec from "sqlite-vec";
 import type { Guide, Passage, SectionText } from "../types.js";
+import { absoluteLinks } from "./links.js";
 import { schema } from "./schema.js";
 
 const SITE = "https://cheatsheetseries.owasp.org/cheatsheets";
@@ -111,7 +112,7 @@ const citation = (row: SectionRow) => ({
   guideTitle: row.title,
   sectionId: row.anchor,
   path: JSON.parse(row.path) as string[],
-  text: row.text,
+  text: absoluteLinks(row.text, guideUrl(row.guide_id)),
   url: `${guideUrl(row.guide_id)}#${row.anchor}`,
 });
 

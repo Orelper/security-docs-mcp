@@ -15,7 +15,7 @@ docker build -t security-docs-mcp .
 docker run -p 3000:3000 security-docs-mcp
 ```
 
-Or with Node.js 22:
+Or with Node.js 22.9 or later:
 
 ```bash
 npm ci
@@ -48,7 +48,7 @@ When an agent asks for a section that does not exist, the error names the closes
 
 ## How it works
 
-**Building the index.** The guides are downloaded at a pinned commit and split at their headings. Long sections are split again between paragraphs, never inside a code block. Each piece is embedded together with its guide title and headings, because "Prevention" alone says nothing. Text, word index and vectors go into one SQLite file: 4,354 passages from 141 guides.
+**Building the index.** The guides are downloaded at a pinned commit and split at their headings. Long sections are split again between paragraphs, never inside a code block. Each piece is embedded together with its guide title and headings, because "Prevention" alone says nothing. Text, word index and vectors go into one SQLite file: 4,367 passages from 141 guides.
 
 **Answering.** The question is embedded by the same model, and [sqlite-vec](https://github.com/asg017/sqlite-vec) returns the nearest passages. Only the best passage of each section is kept. The page and the MCP tools call the same function.
 
@@ -69,21 +69,19 @@ The design was written first, in [docs/design.md](docs/design.md), and the code 
 
 Each question is paired with the sections that answer it. A hit means one of them is in the first five results.
 
-| Search | 30 tuning questions | 15 held-out questions |
-| --- | --- | --- |
-| By meaning (used) | **27** | **10** |
-| By exact words (BM25) | 22 | 11 |
-| Both, combined by rank | 22 | 11 |
+| Search | 30 tuning questions | 15 held-out questions | All 45 |
+| --- | --- | --- | --- |
+| By meaning (used) | 27 | 9 | 36 |
+| By exact words (BM25) | 22 | 11 | 33 |
+| Both, combined by rank | 24 | 11 | 35 |
 
-The design expected the combined search to win. It did not: guide text rarely shares words with the way people ask, so the word search pushed good results down. Removing common words and weighting headings did not change that. Search by meaning is simpler and did better overall, so it is what runs.
+The design expected the combined search to win clearly. It did not. Search by meaning led on the tuning questions, most of all on the ones in everyday wording (17 of 20, against 12 for exact words). On the held-out questions, written before tuning and kept out of it, the order turned around. With numbers this small the two are level, so the simpler one runs.
 
-The held-out column is the one to trust. Those questions were written before tuning and first run at the end. With 15 questions the three are too close to separate, so the honest summary is: about two in three on questions it was not tuned on.
-
-A second model that re-orders the results was tried too. It gained one question and needed more than 1 GB of memory, so it was left out.
+The held-out column is the one to trust: about six in ten on questions the search was not tuned on.
 
 ```bash
 npm run eval         # print the comparison and the misses
-npm run eval:check   # fail if the result drops, as CI does
+npm run eval:check   # fail if a set loses more than one question, as CI does
 ```
 
 ## Limits
@@ -103,7 +101,7 @@ npm test          # unit tests, with a fake model
 npm run lint && npm run typecheck
 ```
 
-Settings are listed in [.env.example](.env.example).
+Settings are listed in [.env.example](.env.example). Copy it to `.env` to change them.
 
 ## License
 

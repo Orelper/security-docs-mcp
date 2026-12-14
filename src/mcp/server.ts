@@ -46,8 +46,14 @@ export function createMcpServer({ store, search }: Deps): McpServer {
       annotations,
     },
     async ({ query, limit }) => {
-      const results = await search(query, { limit });
-      return { content: text(results.map(formatPassage).join("\n\n---\n\n")), structuredContent: { results } };
+      try {
+        const results = await search(query, { limit });
+        return { content: text(results.map(formatPassage).join("\n\n---\n\n")), structuredContent: { results } };
+      } catch (error) {
+        // The SDK would pass the error's own text to the caller, and it can name files on this server.
+        console.error(error);
+        return failure("The search failed on the server. Try again in a moment.");
+      }
     },
   );
 

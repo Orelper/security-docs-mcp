@@ -4,7 +4,7 @@ import type { Passage, SearchMode } from "../types.js";
 import { fuseRanks } from "./fuse.js";
 
 export const DEFAULT_LIMIT = 5;
-/** Chosen by the evals: it finds a right section in the top five more often than the other two. */
+/** The evals put this and "combined" about level, so the simpler one runs. */
 export const DEFAULT_MODE: SearchMode = "vector";
 const CANDIDATES = 20;
 
@@ -24,9 +24,10 @@ export function createSearch(store: IndexStore, embedder: Embedder): Search {
   };
 
   return async (query, { limit = DEFAULT_LIMIT, mode = DEFAULT_MODE } = {}) => {
+    // When two passages tie in the fusion, the list that comes first wins.
     const lists = [
-      ...(mode === "vector" ? [] : [byWord(query)]),
       ...(mode === "keyword" ? [] : [await byMeaning(query)]),
+      ...(mode === "vector" ? [] : [byWord(query)]),
     ];
     return onePerSection(store.passages(fuseRanks(lists))).slice(0, limit);
   };

@@ -1,17 +1,24 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { createMcpHandler } from "@modelcontextprotocol/server";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createMcpServer } from "../src/mcp/server.js";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { createMcpServer, type Deps } from "../src/mcp/server.js";
 import { createSearch } from "../src/search/search.js";
+import type { IndexStore } from "../src/store/index-store.js";
 import { fakeEmbedder, fixtureStore } from "./fixtures.js";
 
-const client = new Client({ name: "test", version: "1.0.0" }, { versionNegotiation: { mode: "auto" } });
-
-beforeAll(async () => {
-  const store = await fixtureStore();
-  const handler = createMcpHandler(() => createMcpServer({ store, search: createSearch(store, fakeEmbedder) }));
+async function connect(deps: Deps): Promise<Client> {
+  const client = new Client({ name: "test", version: "1.0.0" }, { versionNegotiation: { mode: "auto" } });
+  const handler = createMcpHandler(() => createMcpServer(deps));
   const fetch = (url: string | URL, init?: RequestInit) => handler.fetch(new Request(url, init));
   await client.connect(new StreamableHTTPClientTransport(new URL("http://test.local/mcp"), { fetch }));
+  return client;
+}
+
+let store: IndexStore;
+let client: Client;
+beforeAll(async () => {
+  store = await fixtureStore();
+  client = await connect({ store, search: createSearch(store, fakeEmbedder) });
 });
 afterAll(() => client.close());
 
@@ -37,6 +44,17 @@ describe("MCP tools", () => {
     "search_guidance rejects bad input %#",
     async (args) => expect((await call("search_guidance", args)).isError).toBe(true),
   );
+
+  it("search_guidance does not reveal what broke on the server", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const broken = await connect({ store, search: () => Promise.reject(new Error("ENOENT /app/data/secret-path")) });
+    const result = await broken.callTool({ name: "search_guidance", arguments: { query: "passwords" } });
+    expect(result.isError).toBe(true);
+    expect(textOf(result)).not.toContain("secret-path");
+    expect(log).toHaveBeenCalled();
+    log.mockRestore();
+    await broken.close();
+  });
 
   it("read_section returns the section and what is below it", async () => {
     const result = await call("read_section", { guide: "Webhook_Guide", section: "signatures" });

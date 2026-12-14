@@ -15,6 +15,11 @@ describe("parseSections", () => {
     expect(parseSections(markdown).map((s) => s.heading)).toEqual(["Real"]);
   });
 
+  it("does not mistake backticks around a word for the start of a code block", () => {
+    const markdown = "## One\n\n  ```https://example.com/...``` is an example.\n\n## Two\n\nText.\n";
+    expect(parseSections(markdown).map((s) => s.heading)).toEqual(["One", "Two"]);
+  });
+
   it("gives repeated headings distinct anchors", () => {
     const anchors = parseSections("## Do\n\na\n\n## Do\n\nb\n\n## Do\n\nc\n").map((s) => s.anchor);
     expect(anchors).toEqual(["do", "do_1", "do_2"]);

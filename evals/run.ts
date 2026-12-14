@@ -44,14 +44,20 @@ async function rankAll({ search }: Deps, questions: Question[], mode: SearchMode
 /** Prints the comparison for one set. Returns what gets recorded: hits per search, and what the one in use missed. */
 async function report(deps: Deps, name: string, questions: Question[]) {
   console.log(`\n${name}: ${questions.length} questions\n`);
-  console.log("| Search | Right answer first | In the top 5 | Mean reciprocal rank |\n| --- | --- | --- | --- |");
+  console.log("| Search | Right answer first | In the top 5 | Everyday wording | Exact terms | Mean reciprocal rank |\n| --- | --- | --- | --- | --- | --- |");
   const inTopFive = { keyword: 0, vector: 0, combined: 0 };
   let missed: string[] = [];
   for (const mode of MODES) {
     const ranks = await rankAll(deps, questions, mode);
     const isHit = (rank: number | null) => rank !== null && rank <= 5;
+    const hitsFor = (style: Question["style"]) => {
+      const ofStyle = ranks.filter((_, i) => questions[i]!.style === style);
+      return `${ofStyle.filter(isHit).length} of ${ofStyle.length}`;
+    };
     const { hitAt1, hitAt5, mrr } = summarise(ranks);
-    console.log(`| ${mode}${mode === DEFAULT_MODE ? " (used)" : ""} | ${percent(hitAt1)} | ${percent(hitAt5)} | ${mrr.toFixed(2)} |`);
+    const name = mode === DEFAULT_MODE ? `${mode} (used)` : mode;
+    const cells = [name, percent(hitAt1), percent(hitAt5), hitsFor("plain"), hitsFor("terms"), mrr.toFixed(2)];
+    console.log(`| ${cells.join(" | ")} |`);
     inTopFive[mode] = ranks.filter(isHit).length;
     if (mode === DEFAULT_MODE) missed = questions.filter((_, i) => !isHit(ranks[i]!)).map((q) => q.question);
   }

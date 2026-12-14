@@ -10,12 +10,13 @@ const HEADING = /^(#{1,6})\s+(.+?)\s*#*$/;
 
 /**
  * Yields each line with whether it belongs to a fenced code block. A fence closes only on the same
- * character, at least as long as the one that opened it.
+ * character, at least as long as the one that opened it. Backticks with more backticks later on the
+ * same line are inline code, not a fence.
  */
 export function* linesWithFences(markdown: string): Generator<{ line: string; inCode: boolean }> {
   let fence = "";
   for (const line of markdown.split("\n")) {
-    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1] ?? "";
+    const marker = /^\s*(`{3,}(?!.*`)|~{3,})/.exec(line)?.[1] ?? "";
     if (!fence && marker) {
       fence = marker;
       yield { line, inCode: true };

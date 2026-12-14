@@ -54,8 +54,8 @@ describe("the server", () => {
     expect((await get("/health")).headers.get("content-security-policy")).toContain("default-src 'self'");
   });
 
-  it("reports health without using up the limit", async () => {
-    for (let i = 0; i < 8; i++) expect((await get("/health")).status).toBe(200);
+  it("reports health to a checker that uses any host name, without using up the limit", async () => {
+    for (let i = 0; i < 8; i++) expect((await get("/health", "127.0.0.1")).status).toBe(200);
   });
 
   it("answers MCP requests", async () => {
@@ -65,6 +65,15 @@ describe("the server", () => {
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
     });
     expect(await response.text()).toContain("search_guidance");
+  });
+
+  it("refuses a batch, which would fit many searches into one counted request", async () => {
+    const response = await app.request("http://localhost/mcp", {
+      method: "POST",
+      headers: { host: "localhost", "content-type": "application/json", accept: "application/json, text/event-stream" },
+      body: JSON.stringify([1, 2].map((id) => ({ jsonrpc: "2.0", id, method: "tools/list" }))),
+    });
+    expect(response.status).toBe(400);
   });
 
   it("refuses an oversized body", async () => {

@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.9"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.12",
@@ -40,15 +40,15 @@
     "vitest": "^5.1.2"
   },
   "scripts": {
-    "build:index": "node dist/server/bin/build-index.js",
+    "build:index": "node --env-file-if-exists=.env dist/server/bin/build-index.js",
     "test": "vitest run",
     "typecheck": "tsc -p . && tsc -p web",
     "eval": "tsx evals/run.ts",
     "eval:check": "tsx evals/run.ts --check",
-    "start": "node dist/server/bin/http.js",
+    "start": "node --env-file-if-exists=.env dist/server/bin/http.js",
     "dev:web": "vite",
     "build": "vite build && tsc -p tsconfig.build.json",
-    "dev": "tsx watch src/bin/http.ts",
+    "dev": "tsx watch --env-file-if-exists=.env src/bin/http.ts",
     "lint": "eslint .",
     "eval:save": "tsx evals/run.ts --save"
   }

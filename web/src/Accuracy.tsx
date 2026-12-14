@@ -20,13 +20,13 @@ export function Accuracy({ onAsk }: { onAsk: (question: string) => void }) {
         </h2>
         <p>
           Each of {total} questions was paired with the sections that answer it before the search was tuned. This is how
-          often one of them comes back in the first five results. Searching by meaning did best, so that is what runs
-          here.
+          often one of them comes back in the first five results. Searching by meaning and searching both ways came out
+          about level, so the simpler one runs here.
         </p>
         <p>
           The count is kinder than real use, because {tuning.total} of the questions were used to choose. On the{" "}
-          {heldout.total} kept aside it got {heldout.inTopFive.vector}, and searching by exact words got{" "}
-          {heldout.inTopFive.keyword}.
+          {heldout.total} kept aside it got {heldout.inTopFive.vector}, and searching both ways got{" "}
+          {heldout.inTopFive.combined}.
         </p>
         <dl>
           {SEARCHES.map((search) => (

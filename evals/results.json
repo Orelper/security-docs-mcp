@@ -4,7 +4,7 @@
     "inTopFive": {
       "keyword": 22,
       "vector": 27,
-      "combined": 22
+      "combined": 24
     },
     "missed": [
       "What must never end up in my log files?",
@@ -16,13 +16,14 @@
     "total": 15,
     "inTopFive": {
       "keyword": 11,
-      "vector": 10,
+      "vector": 9,
       "combined": 11
     },
     "missed": [
       "Can I allow every website to call my API if requests carry cookies?",
       "Should visitors see the technical details when my server crashes?",
       "Which check belongs on the first request of a live socket connection so other sites cannot use it?",
+      "Somebody is trying thousands of passwords on our sign-in form",
       "How can the database itself make sure one customer never sees the rows of another?",
       "crypto.timingSafeEqual"
     ]

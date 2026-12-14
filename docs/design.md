@@ -1,6 +1,12 @@
 # Design: security-docs-mcp
 
-Status: draft, waiting for Orel's approval. Nothing is built yet.
+Written before the code, on 14 Dec 2026. The project was built from it, with these differences:
+
+- **Search by meaning runs, not the combined search.** The evals put them about level, so the rule below
+  ("the simplest one ships") decided. The numbers are in the README.
+- **45 eval questions, not 20:** 30 for tuning, in everyday wording and in exact terms, and 15 held out.
+- **Heading-only sections are skipped,** not merged: their heading is already part of the path of the
+  sections below them.
 
 ## What it is and why
 
@@ -8,10 +14,10 @@ An MCP server that answers "what does OWASP say about this?" A coding agent (or 
 small web page) asks a security question and gets back the matching passages from the OWASP Cheat
 Sheet Series, each with a link to the exact section it came from.
 
-It is a portfolio project. Orel's other work is private, so this one has to show, in public code,
-that he can build retrieval, expose it over MCP, and measure whether it works.
+It is a portfolio project. It has to show, in public code, how to build retrieval, expose it over MCP, and
+measure whether it works.
 
-**Success looks like this:** a reviewer opens the live page, or runs it with one command, and sees a measured hit rate. Orel can explain every file in an interview.
+**Success looks like this:** a reviewer opens the live page, or runs it with one command, and sees a measured hit rate.
 
 ## Goals
 
@@ -30,14 +36,14 @@ that he can build retrieval, expose it over MCP, and measure whether it works.
 
 ## What would make it a failure
 
-- Code Orel cannot explain, or a framework (LangChain and similar) hiding the part being shown.
+- A framework (LangChain and similar) hiding the part being shown.
 - Eval numbers that look good because the questions copy the headings.
 - A README that claims more than the evals show.
 
 ## Constraints
 
 - No API key is needed to run, test or evaluate it. Embeddings come from a local model.
-- No secrets in the repository. No company code, data or names.
+- No secrets in the repository.
 - Files stay under 300 lines and functions under about 40.
 - The documents are CC BY-SA 4.0. They are downloaded at build time from a pinned commit, not
   committed. The README, the page and every result credit OWASP and link to the source. The project
@@ -57,7 +63,7 @@ that he can build retrieval, expose it over MCP, and measure whether it works.
 ## Approaches considered
 
 1. **One server for everything.** One process and one Docker image. Simple to run and explain. On a
-   free host that sleeps, the first visitor waits. **Orel chose this.**
+   free host that sleeps, the first visitor waits. **Chosen.**
 2. **Static page plus a separate API server.** The page opens at once, at the cost of two deployments
    and cross-origin setup.
 3. **Everything in the browser.** Always available, but each visitor downloads a 23-34 MB model and
@@ -65,16 +71,10 @@ that he can build retrieval, expose it over MCP, and measure whether it works.
 
 ## Live address
 
-Orel wants a live server on a subdomain of orelperez.com. The portfolio itself stays on Vercel; only a
-new DNS record points the subdomain at the server.
-
-- The server runs the same Docker image that anyone can build locally.
-- It stays awake. A host that sleeps would greet a reviewer with a blank page for a minute or more.
-- It is public and needs no key, so the only abuse to guard against is load: inputs are capped and
-  requests are limited per address.
-- The README also carries a short recording, so the project still shows well if the server is down.
-
-Deploying, adding the DNS record and any payment are Orel's to approve, each one separately.
+The server runs on a subdomain from the same Docker image that anyone can build locally. It stays awake: a
+host that sleeps would greet a visitor with a blank page for a minute or more. It is public and needs no
+key, so the thing to guard against is load. Inputs are capped and requests are limited per address. The
+README also carries a short recording, so the project still shows well if the server is down.
 
 ## How it works
 
@@ -131,8 +131,7 @@ keyboard, and works on a phone.
 
 - 20 questions in `evals/questions.json`, each with the guide and section that should be found. A
   question may accept more than one section when the guides repeat each other.
-- Questions are phrased the way a developer asks, without copying the heading. Claude drafts them and
-  Orel checks every one against the source.
+- Questions are phrased the way a developer asks, without copying the heading. Each is checked against the source.
 - The script prints, for keyword, vector and combined search: how often a right section is first, how
   often it is in the top five, and the mean reciprocal rank.
 - The questions are fixed before any tuning. If combined search does not beat the simpler options,
@@ -159,7 +158,3 @@ Unit tests use a fake embedder, so they run without downloading the model.
 
 Passage size, the choice between the two models (settled by the evals), visual details of the page,
 and Hono as the HTTP layer.
-
-## Later, only if Orel decides
-
-- Reusing the search and eval approach in the grocery project.

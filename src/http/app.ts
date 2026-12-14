@@ -26,15 +26,18 @@ export function createApp({ store, search, allowedHosts, clientAddress, requests
   // Checks the Host and Origin headers, so another website cannot reach a server running on localhost.
   const routes = createMcpHonoApp({ host: "0.0.0.0", allowedHosts, allowedOrigins: allowedHosts });
 
-  routes.get("/health", (c) => c.json({ ok: true, guides: store.guides().length }));
-
   routes.get("/api/search", async (c) => {
     const input = searchInput.safeParse(c.req.query());
     if (!input.success) return c.json({ error: input.error.issues.map((issue) => issue.message).join(" ") }, 400);
     return c.json({ results: await search(input.data.query, { limit: input.data.limit }) });
   });
 
-  routes.all("/mcp", (c: Context) => mcp.fetch(c.req.raw, { parsedBody: c.get("parsedBody") }));
+  routes.all("/mcp", (c: Context) => {
+    const parsedBody = c.get("parsedBody");
+    // A batch is one request to the rate limit but could hold a hundred searches.
+    if (Array.isArray(parsedBody)) return c.json({ error: "Batches are not supported. Send one message." }, 400);
+    return mcp.fetch(c.req.raw, { parsedBody });
+  });
   routes.use("*", serveStatic({ root: WEB_ROOT }));
 
   const app = new Hono();
@@ -46,6 +49,8 @@ export function createApp({ store, search, allowedHosts, clientAddress, requests
       await next();
     });
   }
+  // Ahead of the Host check: a hosting platform checks health by its own internal address.
+  app.get("/health", (c) => c.json({ ok: true, guides: store.guides().length }));
   app.route("/", routes);
   app.onError((error, c) => {
     console.error(error);
