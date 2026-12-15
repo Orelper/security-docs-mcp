@@ -1,5 +1,7 @@
 # security-docs-mcp
 
+[![CI](https://github.com/Orelper/security-docs-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Orelper/security-docs-mcp/actions/workflows/ci.yml)
+
 Ask a security question, get the passages of the [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/) that answer it, each with a link to its source. It works as an MCP server for coding agents and as a web page for people.
 
 ![Typing a topic into the page's headline and reading the passages it finds](docs/images/demo.gif)
@@ -77,7 +79,7 @@ Each question is paired with the sections that answer it. A hit means one of the
 
 The design expected the combined search to win clearly. It did not. Search by meaning led on the tuning questions, most of all on the ones in everyday wording (17 of 20, against 12 for exact words). On the held-out questions, written before tuning and kept out of it, the order turned around. With numbers this small the two are level, so the simpler one runs.
 
-The held-out column is the one to trust: about six in ten on questions the search was not tuned on.
+The held-out column is the one to trust: about six in ten on questions the search was not tuned on. On GitHub's Linux runners the same model scores 10 there instead of 9: it rounds slightly differently on another processor, which is why the CI check allows one question of slack.
 
 ```bash
 npm run eval         # print the comparison and the misses
