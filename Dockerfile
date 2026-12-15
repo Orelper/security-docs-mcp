@@ -1,4 +1,4 @@
-FROM node:22-slim AS build
+FROM node:26-slim AS build
 WORKDIR /app
 # The model runs on the CPU, so skip the large GPU libraries.
 ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
@@ -10,7 +10,7 @@ COPY . .
 # The index and the model go into the image, so the server starts without downloading anything.
 RUN npm run build && npm run build:index && npm prune --omit=dev
 
-FROM node:22-slim
+FROM node:26-slim
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0
 COPY --from=build --chown=node:node /app/package.json ./
