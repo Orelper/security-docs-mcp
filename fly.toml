@@ -1,0 +1,25 @@
+# Deploy with `fly deploy --ha=false`: the demo needs one machine, and Fly starts two by default.
+app = "security-docs-mcp"
+primary_region = "fra"
+
+[env]
+  ALLOWED_HOSTS = "security-docs.orelperez.com,security-docs-mcp.fly.dev"
+  # Fly's proxy sets this header itself, so a visitor cannot fake it to get around the request limit.
+  CLIENT_IP_HEADER = "Fly-Client-IP"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Always on: waking a stopped machine would keep the first visitor waiting.
+  auto_stop_machines = "off"
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

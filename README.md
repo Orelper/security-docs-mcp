@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Orelper/security-docs-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Orelper/security-docs-mcp/actions/workflows/ci.yml)
 
+**Live: [security-docs.orelperez.com](https://security-docs.orelperez.com)**
+
 Ask a security question, get the passages of the [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/) that answer it, each with a link to its source. It works as an MCP server for coding agents and as a web page for people.
 
 ![Typing a topic into the page's headline and reading the passages it finds](docs/images/demo.gif)
@@ -28,7 +30,7 @@ npm start
 
 Then open http://localhost:3000.
 
-To connect Claude Code to the running server:
+To connect Claude Code to the running server (or to the live one, at `https://security-docs.orelperez.com/mcp`):
 
 ```bash
 claude mcp add --transport http security-docs http://localhost:3000/mcp
@@ -104,6 +106,8 @@ npm run lint && npm run typecheck
 ```
 
 Settings are listed in [.env.example](.env.example). Copy it to `.env` to change them.
+
+The live server runs on Fly.io from the same Docker image, with the settings in [fly.toml](fly.toml).
 
 ## License
 
