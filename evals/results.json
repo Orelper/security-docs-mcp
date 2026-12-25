@@ -4,7 +4,7 @@
     "inTopFive": {
       "keyword": 22,
       "vector": 27,
-      "combined": 24
+      "combined": 23
     },
     "missed": [
       "What must never end up in my log files?",
@@ -17,7 +17,7 @@
     "inTopFive": {
       "keyword": 11,
       "vector": 9,
-      "combined": 11
+      "combined": 12
     },
     "missed": [
       "Can I allow every website to call my API if requests carry cookies?",

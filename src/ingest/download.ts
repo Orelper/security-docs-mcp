@@ -5,7 +5,7 @@ import { extract } from "tar";
 import type { GuideSource } from "./index-guides.js";
 
 /** Pinned, so the index and the eval results can be reproduced. */
-export const CORPUS_COMMIT = "28f30c5c8134247c19ae4a0e7c7826365ceb92d7";
+export const CORPUS_COMMIT = "46b98ebb964aaa15ac3cd72276e6c1ef88d0eb85";
 const ARCHIVE = `https://codeload.github.com/OWASP/CheatSheetSeries/tar.gz/${CORPUS_COMMIT}`;
 
 /** Downloads the guides. They are CC BY-SA 4.0 and are not stored in this repository. */

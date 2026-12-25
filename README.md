@@ -52,7 +52,7 @@ When an agent asks for a section that does not exist, the error names the closes
 
 ## How it works
 
-**Building the index.** The guides are downloaded at a pinned commit and split at their headings. Long sections are split again between paragraphs, never inside a code block. Each piece is embedded together with its guide title and headings, because "Prevention" alone says nothing. Text, word index and vectors go into one SQLite file: 4,367 passages from 141 guides.
+**Building the index.** The guides are downloaded at a pinned commit and split at their headings. Long sections are split again between paragraphs, never inside a code block. Each piece is embedded together with its guide title and headings, because "Prevention" alone says nothing. Text, word index and vectors go into one SQLite file: 4,430 passages from 143 guides.
 
 **Answering.** The question is embedded by the same model, and [sqlite-vec](https://github.com/asg017/sqlite-vec) returns the nearest passages. Only the best passage of each section is kept. The page and the MCP tools call the same function.
 
@@ -77,7 +77,7 @@ Each question is paired with the sections that answer it. A hit means one of the
 | --- | --- | --- | --- |
 | By meaning (used) | 27 | 9 | 36 |
 | By exact words (BM25) | 22 | 11 | 33 |
-| Both, combined by rank | 24 | 11 | 35 |
+| Both, combined by rank | 23 | 12 | 35 |
 
 The design expected the combined search to win clearly. It did not. Search by meaning led on the tuning questions, most of all on the ones in everyday wording (17 of 20, against 12 for exact words). On the held-out questions, written before tuning and kept out of it, the order turned around. With numbers this small the two are level, so the simpler one runs.
 
